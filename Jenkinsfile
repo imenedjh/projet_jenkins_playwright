@@ -2,7 +2,7 @@ pipeline {
     agent {
         docker {
             image 'mcr.microsoft.com/playwright:v1.59.1-noble'
-            args'-u root --entrypoint=' //ajouter toujours ça par defaut c'est dans la doc 
+            args'-u root --entrypoint='
         }
     }
 
