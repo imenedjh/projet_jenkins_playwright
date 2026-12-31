@@ -1,38 +1,46 @@
-pipeline {
+
+    pipeline {
     agent {
-        
         docker {
             image 'mcr.microsoft.com/playwright:v1.66.1-noble'
-            args'-u root --entrypoint='
+            args '-u root --entrypoint='
         }
     }
 
-     parameters {
-        booleanParam(name: 'ISTAG', defaultValue: true, description: 'Voulez vous lancer avec  ou sans tag ?')
-        choice(name: 'TAGS', choices: ['@invalid', '@smoke', '@tnr'], description: 'Choisi un tag')
+    parameters {
+        booleanParam(name: 'ISTAG', defaultValue: true, description: 'Voulez-vous lancer avec un tag ?')
+        choice(name: 'TAGS', choices: [ '@smoke', '@TNR'], description: 'Choisir le tag')
+        booleanParam(name: 'ISBROWSER', defaultValue: true, description: 'Voulez-vous choisir un navigateur ?')
+        choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit','Mobile Chrome'], description: 'Choisir le navigateur')
     }
+    
     triggers {
         cron('* * * * *')
     }
+
     stages {
-       
-        stage('installer les dependances'){
-            steps{
+        stage('Installation des dépendances') {
+            steps {
                 sh "npm install"
             }
         }
-         stage('verifier dependeance'){
-            steps{
-                sh "playwright --version"
+
+        stage('Vérifier les dépendances') {
+            steps {
+                sh "npx playwright --version"
             }
         }
-        stage('lancer le test'){
-            steps{
-                script{
-                    if(params.ISTAG==true && ){
-                        //npx playwright test --grep "@invalid"
+
+        stage('Lancement de test') {
+            steps {
+                script {
+                    if (params.ISTAG==true && params.ISBROWSER==true) {
+                        sh "npx playwright test --grep '${params.TAGS}' --project='${params.BROWSER}'"
+                    } else if (params.ISTAG==true) {
                         sh "npx playwright test --grep '${params.TAGS}'"
-                    }else {
+                    } else if (params.ISBROWSER==true) {
+                        sh "npx playwright test --project='${params.BROWSER}'"
+                    } else {
                         sh 'npx playwright test'
                     }
                 }
