@@ -1,5 +1,8 @@
 pipeline {
     agent {
+        environment {
+    CI = 'true'
+        }
         docker {
             image 'mcr.microsoft.com/playwright:v1.66.1-noble'
             args'-u root --entrypoint='
