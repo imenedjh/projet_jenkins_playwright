@@ -26,7 +26,7 @@ pipeline {
         stage('lancer le test'){
             steps{
                 script{
-                    if(params.ISTAG==true){
+                    if(params.ISTAG==true && ){
                         //npx playwright test --grep "@invalid"
                         sh "npx playwright test --grep '${params.TAGS}'"
                     }else {
