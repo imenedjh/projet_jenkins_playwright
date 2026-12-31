@@ -1,8 +1,6 @@
 pipeline {
     agent {
-        environment {
-    CI = 'true'
-        }
+        
         docker {
             image 'mcr.microsoft.com/playwright:v1.66.1-noble'
             args'-u root --entrypoint='
@@ -13,7 +11,9 @@ pipeline {
         booleanParam(name: 'ISTAG', defaultValue: true, description: 'Voulez vous lancer avec  ou sans tag ?')
         choice(name: 'TAGS', choices: ['@invalid', '@smoke', '@tnr'], description: 'Choisi un tag')
     }
-
+    triggers {
+        cron('* * * * *')
+    }
     stages {
        
         stage('installer les dependances'){
